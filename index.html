@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NyayaAI – Multilingual Legal Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-color: #0f172a;
+        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0iZyIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwLjUsIDAuNSkgc2NhbGUoMC4xNSkgcm90YXRlKDE4MCkgdHJhbnNsYXRlKC0wLjUsIC0wLjUpIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiAvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIgc3RvcC1vcGFjaXR5PSIwIiAvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiIC8+PGcgY2xhc3M9ImdhdXNpYW4iPjxjaXJjbGUgZmlsbD0iI2ZmZiIgY3g9IjQwJSIgY3k9IjIwJSIgcj0iMS41JSIgLz48Y2lyY2xlIGZpbGw9IiNmZmYiIGN4PSI4MCUiIGN5PSI5MCUiIHI9IjAuNSUiIC8+PGNpcmNsZSBmaWxsPSIjZmZmIiBjeD0iMjAlIiBjeT0iNzAlIiByPSIxJSIgLz48Y2lyY2xlIGZpbGw9IiNmZmYiIGN4PSI5MCUiIGN5PSI0MCUiIHI9IjAuOCUiIC8+PGNpcmNsZSBmaWxsPSIjZmZmIiBjeD0iNTAlIiBjeT0iNjAlIiByPSIxLjIlIiAvPjwvZz48L3N2Zz4='), 
+                          linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0c4a6e);
+        background-size: cover, 400% 400%;
+        background-blend-mode: screen;
+        animation: gradient-animation 15s ease infinite;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden; /* Prevent horizontal scrollbars */
+        overflow-y: auto; /* Allow vertical scrolling */
+      }
+
+      @keyframes gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      
+      .text-animated-gradient {
+        background: linear-gradient(90deg, #0891b2, #f59e0b, #e2e8f0, #0891b2);
+        background-size: 400% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: text-gradient-animation 10s ease infinite;
+        text-shadow: 0 0 8px rgba(8, 145, 178, 0.5), 0 0 12px rgba(245, 158, 11, 0.3);
+      }
+
+      @keyframes text-gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      .background-pattern {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48ZGVmcz48cGF0dGVybiBpZD0iZyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwODkxYjIiIHN0cm9rZS11aWR0aD0iMC41IiBkPSJNLTUgNWw1IDUgNS01TTYgNGwxLjk5IDEuOTlMMTAgMy45OCIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==');
+        background-repeat: repeat;
+        opacity: 0.1;
+        z-index: 0;
+        pointer-events: none;
+      }
+      
+      .holographic-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(8, 145, 178, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(8, 145, 178, 0.2) 1px, transparent 1px);
+        background-size: 50px 50px;
+        transform: perspective(300px) rotateX(60deg);
+        animation: grid-scroll 30s linear infinite;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.5;
+      }
+      
+      @keyframes grid-scroll {
+        from { background-position-y: 0; }
+        to { background-position-y: -100px; }
+      }
+
+      .background-animations {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      
+      #particle-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      
+      #root {
+        position: relative;
+        z-index: 3;
+      }
+
+      .floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        animation: float 20s infinite ease-in-out alternate;
+      }
+      
+      @keyframes float {
+        0% { transform: translateY(20px) translateX(0px) scale(1); opacity: 0.1; }
+        25% { transform: translateY(-20px) translateX(20px) scale(1.1); opacity: 0.4; }
+        50% { transform: translateY(20px) translateX(-20px) scale(1); opacity: 0.2; }
+        75% { transform: translateY(-10px) translateX(10px) scale(1.05); opacity: 0.5; }
+        100% { transform: translateY(20px) translateX(0px) scale(1); opacity: 0.1; }
+      }
+
+      .shape1 { width: 200px; height: 200px; top: 10%; left: 5%; animation-duration: 25s; animation-delay: -5s; background: radial-gradient(circle, rgba(8, 145, 178, 0.2) 0%, rgba(8, 145, 178, 0) 70%); }
+      .shape2 { width: 300px; height: 300px; top: 20%; right: 10%; animation-duration: 30s; animation-delay: -10s; background: radial-gradient(circle, rgba(8, 145, 178, 0.2) 0%, rgba(8, 145, 178, 0) 70%); }
+      .shape3 { width: 150px; height: 150px; bottom: 15%; left: 25%; animation-duration: 22s; animation-delay: 0s; background: radial-gradient(circle, rgba(8, 145, 178, 0.2) 0%, rgba(8, 145, 178, 0) 70%); }
+      .shape4 { width: 400px; height: 400px; bottom: 5%; right: 15%; animation-duration: 35s; animation-delay: -15s; background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0) 70%); }
+      .shape5 { width: 100px; height: 100px; top: 50%; left: 50%; animation-duration: 18s; animation-delay: -2s; background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0) 70%); }
+
+       /* Form animations */
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-slide-in {
+        animation: slideIn 0.5s ease-out forwards;
+      }
+      
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+      }
+      .animate-shake {
+        animation: shake 0.5s ease-in-out;
+      }
+
+      @keyframes pulse-glow {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 5px #0891b2, 0 0 10px #0891b2;
+        }
+        50% {
+          transform: scale(1.02);
+          box-shadow: 0 0 10px #0891b2, 0 0 20px #0891b2;
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 5px #0891b2, 0 0 10px #0891b2;
+        }
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 2s infinite ease-in-out;
+      }
+
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              heading: ['Orbitron', 'sans-serif'],
+            },
+            colors: {
+              'brand-dark': '#0a0a2a',
+              'brand-blue': '#1e293b',
+              'brand-purple': '#312e81',
+              'brand-cyan': '#0891b2',
+              'brand-gold': '#f59e0b',
+              'brand-light': '#e2e8f0',
+              'glass': 'rgba(15, 23, 42, 0.6)',
+            },
+            boxShadow: {
+              'glow-cyan': '0 0 5px #0891b2, 0 0 10px #0891b2, 0 0 15px #0891b2',
+              'glow-gold': '0 0 5px #f59e0b, 0 0 10px #f59e0b',
+            }
+          }
+        }
+      }
+      const cors = require('cors');
+         app.use(cors());
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "jspdf": "https://aistudiocdn.com/jspdf@^2.5.1",
+    "jspdf-autotable": "https://aistudiocdn.com/jspdf-autotable@^3.8.2",
+    "react-dropzone": "https://aistudiocdn.com/react-dropzone@^14.3.8"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="dark">
+    <div class="background-pattern"></div>
+    <div class="holographic-grid"></div>
+    <div class="background-animations">
+      <canvas id="particle-canvas"></canvas>
+      <div class="floating-shape shape1"></div>
+      <div class="floating-shape shape2"></div>
+      <div class="floating-shape shape3"></div>
+      <div class="floating-shape shape4"></div>
+      <div class="floating-shape shape5"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

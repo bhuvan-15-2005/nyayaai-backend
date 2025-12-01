@@ -1,0 +1,9 @@
+{
+  "name": "NyayaAI – Multilingual Legal Assistant",
+  "description": "An AI-powered web application that provides case laws, IPC sections, FIR guidance, and legal procedure explanations through a multilingual AI chatbot.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation",
+    "microphone"
+  ]
+}
